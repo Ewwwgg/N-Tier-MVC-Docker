@@ -1,0 +1,27 @@
+docker-compose up --builddocker-compose up --buildversion: '3.4'
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  web:
+    build:
+      context: ./GameCatalog
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Server=db;Database=GameCatalogDb;User=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;
+
+volumes:
+  sql_data:

@@ -1,0 +1,105 @@
+body {
+    background-color: #1b2838;
+    color: #c7d5e0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar, header, .bg-white {
+    background-color: #171a21 !important;
+    border-bottom: 1px solid #111419 !important;
+}
+
+.navbar-brand, .nav-link {
+    color: #c7d5e0 !important;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-brand:hover, .nav-link:hover {
+    color: #ffffff !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+    font-weight: 300;
+}
+
+.steam-panel {
+    background: rgba( 0, 0, 0, 0.2 );
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.steam-row {
+    background: rgba( 0, 0, 0, 0.4 );
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+
+.steam-row:hover {
+    background: rgba( 102, 192, 244, 0.2 );
+}
+
+.steam-row-title {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: normal;
+}
+
+.steam-row-studio {
+    color: #8f98a0;
+    font-size: 0.9rem;
+}
+
+.btn-steam-green {
+    background: linear-gradient( to right, #799905 5%, #536904 95%);
+    color: #d2efa9;
+    border: none;
+    border-radius: 2px;
+    padding: 6px 15px;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+}
+
+.btn-steam-green:hover {
+    background: linear-gradient( to right, #a4d007 5%, #6b8404 95%);
+    color: #ffffff;
+}
+
+.btn-steam-blue {
+    background: rgba( 103, 193, 245, 0.2 );
+    color: #67c1f5;
+    border: none;
+    border-radius: 2px;
+    padding: 6px 15px;
+}
+
+.btn-steam-blue:hover {
+    background: linear-gradient( to right, #47bfff 5%, #1a44c2 100%);
+    color: #ffffff;
+}
+
+.form-control, .form-select {
+    background-color: #323f51;
+    border: 1px solid #111419;
+    color: #c7d5e0;
+    border-radius: 3px;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #3a4a5e;
+    color: #ffffff;
+    border-color: #67c1f5;
+    box-shadow: none;
+}
+
+footer, .footer {
+    border-top: none !important;
+    color: #8f98a0 !important;
+}

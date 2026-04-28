@@ -1,0 +1,49 @@
+@model IEnumerable<GameCatalog.Models.Game>
+
+@{
+    ViewData["Title"] = "Store";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>ALL GAMES</h2>
+    <a asp-action="Create" class="btn btn-steam-green text-decoration-none">Add New Game</a>
+</div>
+
+<div class="steam-panel">
+    <form method="get" action="@Url.Action("Index", "Games")" class="d-flex align-items-center gap-2">
+        <span class="text-uppercase" style="color: #67c1f5; font-size: 0.85rem; letter-spacing: 1px;">Search by Publisher:</span>
+        <div style="min-width: 250px;">
+            @Html.DropDownList("studioId", (SelectList)ViewBag.Studios, "All Studios", new { @class = "form-select border-0 shadow-none text-light", style="background-color: rgba(0,0,0,0.4);" })
+        </div>
+        <button type="submit" class="btn btn-steam-blue ms-1">Filter</button>
+    </form>
+</div>
+
+<div class="games-list">
+    @if (!Model.Any())
+    {
+        <div class="steam-row justify-content-center p-4">
+            <span class="text-muted">No games found for this publisher.</span>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div class="steam-row">
+                <div class="d-flex align-items-center gap-3">
+                    <div style="width: 120px; height: 45px; background-color: #2a475e; display: flex; align-items:center; justify-content:center; border-radius: 2px;">
+                        <span style="color: rgba(255,255,255,0.2); font-size: 0.7rem; letter-spacing: 1px;">IMAGE</span>
+                    </div>
+                    <div>
+                        <div class="steam-row-title">@item.Title</div>
+                    </div>
+                </div>
+                <div class="steam-row-studio d-flex flex-column align-items-end text-end">
+                    <span class="badge" style="background-color: rgba(255,255,255,0.1); color: #8f98a0; font-weight: normal; margin-bottom: 4px;">Simulation</span>
+                    <span>@item.Studio?.Name</span>
+                </div>
+            </div>
+        }
+    }
+</div>

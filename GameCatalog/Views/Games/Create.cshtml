@@ -1,0 +1,28 @@
+@model GameCatalog.Models.Game
+
+@{
+    ViewData["Title"] = "Add New Game";
+}
+
+<div class="steam-panel mx-auto" style="max-width: 500px; margin-top: 50px;">
+    <h3 class="mb-4 text-center" style="color: #67c1f5; text-transform:uppercase; letter-spacing: 1px;">Add New Title to Catalogue</h3>
+    
+    <form asp-action="Create">
+        <div class="mb-4">
+            <label asp-for="Title" class="form-label" style="color: #8f98a0; font-size: 0.9rem; text-transform:uppercase;">Game Title <span class="text-danger">*</span></label>
+            <input asp-for="Title" class="form-control" style="background: rgba(0,0,0,0.5); border: 1px solid #111419; color: #fff;" placeholder="e.g. Half-Life 3" />
+            <span asp-validation-for="Title" class="text-danger" style="font-size: 0.85rem;"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="StudioId" class="form-label" style="color: #8f98a0; font-size: 0.9rem; text-transform:uppercase;">Developer / Publisher <span class="text-danger">*</span></label>
+            <select asp-for="StudioId" class="form-select" style="background: rgba(0,0,0,0.5); border: 1px solid #111419; color: #fff;" asp-items="ViewBag.Studios"></select>
+        </div>
+        
+        <hr style="border-top-color: rgba(255,255,255,0.1);" />
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-action="Index" style="color: #8f98a0; text-decoration: none; font-size: 0.9rem; line-height: 38px;">&larr; Back to Store</a>
+            <button type="submit" class="btn btn-steam-green" style="padding-left: 30px; padding-right: 30px;">ADD PRODUCT</button>
+        </div>
+    </form>
+</div>
